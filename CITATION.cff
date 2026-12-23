@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this repository or its recorded results, please cite it using the metadata below."
+type: software
+title: "smiles-grammar: Executable OpenSMILES Grammar, Low-Cutwidth Linearizer, Factorized Incremental Mask, and Empirical Probes"
+version: "0.1.0"
+date-released: "2026-12-22"
+authors:
+  - family-names: Heidenreich
+    given-names: Hunter
+repository-code: "https://github.com/hunter-heidenreich/smiles-grammar"
+url: "https://hunterheidenreich.com/posts/is-smiles-context-free/"
+license: MIT
+keywords:
+  - smiles
+  - opensmiles
+  - cheminformatics
+  - context-free-grammar
+  - formal-languages
+  - molecular-representation
+  - constrained-decoding
+  - differential-testing
+preferred-citation:
+  type: generic
+  title: "Is SMILES Context-Free? SMILES in the Chomsky Hierarchy"
+  authors:
+    - family-names: Heidenreich
+      given-names: Hunter
+  year: 2026
+  month: 12
+  url: "https://hunterheidenreich.com/posts/is-smiles-context-free/"
