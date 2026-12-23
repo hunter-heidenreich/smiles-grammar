@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "smiles-grammar"
-version = "0.1.1"
+version = "0.1.2"
 description = "Executable OpenSMILES grammar, factorized incremental validator, low-cutwidth linearizer, and empirical probes."
 readme = "README.md"
 license = "MIT"
