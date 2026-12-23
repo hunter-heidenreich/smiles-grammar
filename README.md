@@ -195,7 +195,7 @@ GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff). I
              Linearizer, Factorized Incremental Mask, and Empirical Probes},
   author  = {Heidenreich, Hunter},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.1.1},
   url     = {https://github.com/hunter-heidenreich/smiles-grammar},
   license = {MIT}
 }
