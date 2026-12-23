@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "openchemlib": "^9.26.0"
+  }
+}

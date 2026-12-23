@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-label="Multi-corpus working memory and ring-closure arc diagram">
+<title>Multi-corpus working memory and ring-closure arc diagram</title>
+<style>
+  .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+</style>
+<rect x="0.5" y="0.5" width="919" height="559" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28.0" y="34.0" class="sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">Effective Working Memory by Traversal Order (k_eff, d_max, Ring Span)</text>
+<text x="28.0" y="54.0" class="sans" font-size="10.4" font-weight="400" fill="#475569" text-anchor="start">7 real corpora (177.6M scanned, 2.68M re-serializations; 0 min_cutwidth failures). OpenEye (PubChem) and ChemAxon (GDB-17) start tighter than RDKit (GuacaMol).</text>
+<rect x="28" y="68" width="12" height="10" rx="2" fill="#475569"/>
+<text x="45.0" y="77.0" class="sans" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start">Input order</text>
+<rect x="154" y="68" width="12" height="10" rx="2" fill="#d97706"/>
+<text x="171.0" y="77.0" class="sans" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start">Random DFS</text>
+<rect x="280" y="68" width="12" height="10" rx="2" fill="#0d9488"/>
+<text x="297.0" y="77.0" class="sans" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="start">min_cutwidth DFS</text>
+<text x="28.0" y="108.0" class="sans" font-size="10.5" font-weight="700" fill="#475569" text-anchor="start">A. MEAN PEAK OPEN RINGS (k_eff)</text>
+<line x1="56.0" y1="278.0" x2="438" y2="278.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="50.0" y="281.5" class="mono" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">0</text>
+<line x1="56.0" y1="242.8" x2="438" y2="242.8" stroke="#f1f5f9" stroke-width="1"/>
+<text x="50.0" y="246.3" class="mono" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">1</text>
+<line x1="56.0" y1="207.5" x2="438" y2="207.5" stroke="#f1f5f9" stroke-width="1"/>
+<text x="50.0" y="211.0" class="mono" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">2</text>
+<line x1="56.0" y1="172.3" x2="438" y2="172.3" stroke="#f1f5f9" stroke-width="1"/>
+<text x="50.0" y="175.8" class="mono" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">3</text>
+<line x1="56.0" y1="137.0" x2="438" y2="137.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="50.0" y="140.5" class="mono" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">4</text>
+<rect x="62.0" y="187.1" width="13.0" height="90.9" rx="2" fill="#475569"/>
+<rect x="77.0" y="202.6" width="13.0" height="75.4" rx="2" fill="#d97706"/>
+<rect x="92.0" y="221.3" width="13.0" height="56.7" rx="2" fill="#0d9488"/>
+<text x="83.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">GuacaMol</text>
+<rect x="116.0" y="181.1" width="13.0" height="96.9" rx="2" fill="#475569"/>
+<rect x="131.0" y="192.0" width="13.0" height="86.0" rx="2" fill="#d97706"/>
+<rect x="146.0" y="212.5" width="13.0" height="65.5" rx="2" fill="#0d9488"/>
+<text x="137.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">COCONUT</text>
+<rect x="170.0" y="227.3" width="13.0" height="50.7" rx="2" fill="#475569"/>
+<rect x="185.0" y="211.4" width="13.0" height="66.6" rx="2" fill="#d97706"/>
+<rect x="200.0" y="228.3" width="13.0" height="49.7" rx="2" fill="#0d9488"/>
+<text x="191.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">PubChem</text>
+<rect x="224.0" y="214.2" width="13.0" height="63.8" rx="2" fill="#475569"/>
+<rect x="239.0" y="211.8" width="13.0" height="66.2" rx="2" fill="#d97706"/>
+<rect x="254.0" y="218.4" width="13.0" height="59.6" rx="2" fill="#0d9488"/>
+<text x="245.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">GDB-17</text>
+<rect x="278.0" y="149.0" width="13.0" height="129.0" rx="2" fill="#475569"/>
+<rect x="293.0" y="151.5" width="13.0" height="126.5" rx="2" fill="#d97706"/>
+<rect x="308.0" y="173.7" width="13.0" height="104.3" rx="2" fill="#0d9488"/>
+<text x="299.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">tmQMg*</text>
+<rect x="332.0" y="189.6" width="13.0" height="88.4" rx="2" fill="#475569"/>
+<rect x="347.0" y="185.0" width="13.0" height="93.0" rx="2" fill="#d97706"/>
+<rect x="362.0" y="201.9" width="13.0" height="76.1" rx="2" fill="#0d9488"/>
+<text x="353.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">ChEMBL</text>
+<rect x="386.0" y="206.5" width="13.0" height="71.5" rx="2" fill="#475569"/>
+<rect x="401.0" y="200.8" width="13.0" height="77.2" rx="2" fill="#d97706"/>
+<rect x="416.0" y="208.6" width="13.0" height="69.4" rx="2" fill="#0d9488"/>
+<text x="407.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">CycPept</text>
+<text x="476.0" y="108.0" class="sans" font-size="10.5" font-weight="700" fill="#475569" text-anchor="start">B. MAX BRANCH DEPTH (d_max)</text>
+<line x1="504.0" y1="278.0" x2="892" y2="278.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="498.0" y="281.5" class="mono" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">0</text>
+<line x1="504.0" y1="241.9" x2="892" y2="241.9" stroke="#f1f5f9" stroke-width="1"/>
+<text x="498.0" y="245.4" class="mono" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">20</text>
+<line x1="504.0" y1="205.8" x2="892" y2="205.8" stroke="#f1f5f9" stroke-width="1"/>
+<text x="498.0" y="209.3" class="mono" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">40</text>
+<line x1="504.0" y1="169.7" x2="892" y2="169.7" stroke="#f1f5f9" stroke-width="1"/>
+<text x="498.0" y="173.2" class="mono" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">60</text>
+<line x1="504.0" y1="133.6" x2="892" y2="133.6" stroke="#f1f5f9" stroke-width="1"/>
+<text x="498.0" y="137.1" class="mono" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">80</text>
+<rect x="510.0" y="258.1" width="13.0" height="19.9" rx="2" fill="#475569"/>
+<rect x="525.0" y="250.9" width="13.0" height="27.1" rx="2" fill="#d97706"/>
+<rect x="540.0" y="272.6" width="13.0" height="5.4" rx="2" fill="#0d9488"/>
+<text x="546.5" y="268.6" class="mono" font-size="8.6" font-weight="700" fill="#0d9488" text-anchor="middle">3</text>
+<text x="531.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">GuacaMol</text>
+<rect x="564.0" y="209.4" width="13.0" height="68.6" rx="2" fill="#475569"/>
+<rect x="579.0" y="176.9" width="13.0" height="101.1" rx="2" fill="#d97706"/>
+<rect x="594.0" y="270.8" width="13.0" height="7.2" rx="2" fill="#0d9488"/>
+<text x="600.5" y="266.8" class="mono" font-size="8.6" font-weight="700" fill="#0d9488" text-anchor="middle">4</text>
+<text x="585.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">COCONUT</text>
+<rect x="618.0" y="218.4" width="13.0" height="59.6" rx="2" fill="#475569"/>
+<rect x="633.0" y="173.3" width="13.0" height="104.7" rx="2" fill="#d97706"/>
+<rect x="648.0" y="269.0" width="13.0" height="9.0" rx="2" fill="#0d9488"/>
+<text x="654.5" y="265.0" class="mono" font-size="8.6" font-weight="700" fill="#0d9488" text-anchor="middle">5</text>
+<text x="639.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">PC 100K</text>
+<rect x="672.0" y="137.2" width="13.0" height="140.8" rx="2" fill="#475569"/>
+<rect x="687.0" y="184.1" width="13.0" height="93.9" rx="2" fill="#d97706"/>
+<rect x="702.0" y="270.8" width="13.0" height="7.2" rx="2" fill="#0d9488"/>
+<text x="708.5" y="266.8" class="mono" font-size="8.6" font-weight="700" fill="#0d9488" text-anchor="middle">4</text>
+<text x="693.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">PC k≥8</text>
+<rect x="726.0" y="270.8" width="13.0" height="7.2" rx="2" fill="#475569"/>
+<rect x="741.0" y="267.2" width="13.0" height="10.8" rx="2" fill="#d97706"/>
+<rect x="756.0" y="274.4" width="13.0" height="3.6" rx="2" fill="#0d9488"/>
+<text x="762.5" y="270.4" class="mono" font-size="8.6" font-weight="700" fill="#0d9488" text-anchor="middle">2</text>
+<text x="747.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">GDB-17</text>
+<rect x="780.0" y="265.4" width="13.0" height="12.6" rx="2" fill="#475569"/>
+<rect x="795.0" y="258.1" width="13.0" height="19.9" rx="2" fill="#d97706"/>
+<rect x="810.0" y="272.6" width="13.0" height="5.4" rx="2" fill="#0d9488"/>
+<text x="816.5" y="268.6" class="mono" font-size="8.6" font-weight="700" fill="#0d9488" text-anchor="middle">3</text>
+<text x="801.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">tmQMg*</text>
+<rect x="834.0" y="269.0" width="13.0" height="9.0" rx="2" fill="#475569"/>
+<rect x="849.0" y="234.7" width="13.0" height="43.3" rx="2" fill="#d97706"/>
+<rect x="864.0" y="272.6" width="13.0" height="5.4" rx="2" fill="#0d9488"/>
+<text x="870.5" y="268.6" class="mono" font-size="8.6" font-weight="700" fill="#0d9488" text-anchor="middle">3</text>
+<text x="855.0" y="293.0" class="sans" font-size="8.4" font-weight="400" fill="#0f172a" text-anchor="middle">CycPept</text>
+<text x="28.0" y="308.0" class="sans" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start">*tmQMg after dative-to-single conversion (73,410 parsed). Panel A shows ChEMBL rings; Panel B swaps in PubChem k≥8 tail to show extreme d_max.</text>
+<rect x="28" y="324" width="864" height="214" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="44.0" y="346.0" class="sans" font-size="10.5" font-weight="700" fill="#475569" text-anchor="start">C. RING-CLOSURE ARC DIAGRAM ON A REAL GUACAMOL DRUG MOLECULE</text>
+<text x="46.0" y="366.0" class="sans" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">RDKit canonical input</text>
+<text x="194.0" y="366.0" class="mono" font-size="10.8" font-weight="600" fill="#dc2626" text-anchor="start">k_eff = 6   d_max = 7   span = 38 atoms</text>
+<path d="M 467.2 424.0 C 467.2 396.7, 654.4 396.7, 654.4 424.0" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="467.2" cy="424.0" r="2.2" fill="#2563eb"/>
+<circle cx="654.4" cy="424.0" r="2.2" fill="#2563eb"/>
+<path d="M 342.4 424.0 C 342.4 386.0, 706.4 386.0, 706.4 424.0" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="342.4" cy="424.0" r="2.2" fill="#dc2626"/>
+<circle cx="706.4" cy="424.0" r="2.2" fill="#dc2626"/>
+<path d="M 280.0 424.0 C 280.0 379.9, 758.4 379.9, 758.4 424.0" fill="none" stroke="#d97706" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="280.0" cy="424.0" r="2.2" fill="#d97706"/>
+<circle cx="758.4" cy="424.0" r="2.2" fill="#d97706"/>
+<path d="M 196.8 424.0 C 196.8 374.2, 789.6 374.2, 789.6 424.0" fill="none" stroke="#7c3aed" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="196.8" cy="424.0" r="2.2" fill="#7c3aed"/>
+<circle cx="789.6" cy="424.0" r="2.2" fill="#7c3aed"/>
+<path d="M 124.0 424.0 C 124.0 369.3, 820.8 369.3, 820.8 424.0" fill="none" stroke="#0d9488" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="124.0" cy="424.0" r="2.2" fill="#0d9488"/>
+<circle cx="820.8" cy="424.0" r="2.2" fill="#0d9488"/>
+<path d="M 82.4 424.0 C 82.4 366.0, 852.0 366.0, 852.0 424.0" fill="none" stroke="#db2777" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="82.4" cy="424.0" r="2.2" fill="#db2777"/>
+<circle cx="852.0" cy="424.0" r="2.2" fill="#db2777"/>
+<text x="51.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="61.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="72.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">N</text>
+<text x="82.4" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<text x="92.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="103.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="113.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="124.0" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">2</text>
+<text x="134.4" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="144.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="155.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="165.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">N</text>
+<text x="176.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="186.4" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="196.8" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">3</text>
+<text x="207.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="217.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">n</text>
+<text x="228.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="238.4" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="248.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="259.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">-</text>
+<text x="269.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="280.0" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">4</text>
+<text x="290.4" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="300.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">n</text>
+<text x="311.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="321.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">-</text>
+<text x="332.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="342.4" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">5</text>
+<text x="352.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="363.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="373.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="384.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="394.4" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="404.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">=</text>
+<text x="415.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">O</text>
+<text x="425.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="436.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">N</text>
+<text x="446.4" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">=</text>
+<text x="456.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="467.2" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">6</text>
+<text x="477.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="488.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="498.4" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="508.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="519.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="529.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="540.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="550.4" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="560.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="571.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="581.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="592.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="602.4" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">o</text>
+<text x="612.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">[</text>
+<text x="623.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">n</text>
+<text x="633.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">H</text>
+<text x="644.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">]</text>
+<text x="654.4" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">6</text>
+<text x="664.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="675.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="685.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="696.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="706.4" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">5</text>
+<text x="716.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="727.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="737.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">n</text>
+<text x="748.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">n</text>
+<text x="758.4" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">4</text>
+<text x="768.8" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="779.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="789.6" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">3</text>
+<text x="800.0" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="810.4" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="820.8" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">2</text>
+<text x="831.2" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="841.6" y="438.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="852.0" y="438.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<line x1="44" y1="454" x2="876" y2="454" stroke="#e2e8f0" stroke-width="1"/>
+<text x="46.0" y="472.0" class="sans" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">min_cutwidth DFS</text>
+<text x="194.0" y="472.0" class="mono" font-size="10.8" font-weight="600" fill="#0d9488" text-anchor="start">k_eff = 2   d_max = 1   span = 5 atoms</text>
+<path d="M 82.4 508.0 C 82.4 477.9, 155.2 477.9, 155.2 508.0" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="82.4" cy="508.0" r="2.2" fill="#2563eb"/>
+<circle cx="155.2" cy="508.0" r="2.2" fill="#2563eb"/>
+<path d="M 124.0 508.0 C 124.0 472.0, 228.0 472.0, 228.0 508.0" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="124.0" cy="508.0" r="2.2" fill="#dc2626"/>
+<circle cx="228.0" cy="508.0" r="2.2" fill="#dc2626"/>
+<path d="M 259.2 508.0 C 259.2 477.9, 332.0 477.9, 332.0 508.0" fill="none" stroke="#d97706" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="259.2" cy="508.0" r="2.2" fill="#d97706"/>
+<circle cx="332.0" cy="508.0" r="2.2" fill="#d97706"/>
+<path d="M 373.6 508.0 C 373.6 480.0, 436.0 480.0, 436.0 508.0" fill="none" stroke="#7c3aed" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="373.6" cy="508.0" r="2.2" fill="#7c3aed"/>
+<circle cx="436.0" cy="508.0" r="2.2" fill="#7c3aed"/>
+<path d="M 477.6 508.0 C 477.6 477.9, 550.4 477.9, 550.4 508.0" fill="none" stroke="#0d9488" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="477.6" cy="508.0" r="2.2" fill="#0d9488"/>
+<circle cx="550.4" cy="508.0" r="2.2" fill="#0d9488"/>
+<path d="M 664.8 508.0 C 664.8 473.9, 758.4 473.9, 758.4 508.0" fill="none" stroke="#db2777" stroke-width="2.1" stroke-opacity="0.88"/>
+<circle cx="664.8" cy="508.0" r="2.2" fill="#db2777"/>
+<circle cx="758.4" cy="508.0" r="2.2" fill="#db2777"/>
+<text x="51.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="61.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="72.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">N</text>
+<text x="82.4" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<text x="92.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="103.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="113.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="124.0" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">2</text>
+<text x="134.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="144.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="155.2" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<text x="165.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="176.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="186.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="196.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">N</text>
+<text x="207.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="217.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="228.0" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">2</text>
+<text x="238.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="248.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="259.2" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<text x="269.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="280.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">n</text>
+<text x="290.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="300.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="311.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="321.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="332.0" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<text x="342.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="352.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">-</text>
+<text x="363.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="373.6" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<text x="384.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="394.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">n</text>
+<text x="404.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="415.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">n</text>
+<text x="425.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">n</text>
+<text x="436.0" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<text x="446.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="456.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">-</text>
+<text x="467.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="477.6" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<text x="488.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="498.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="508.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="519.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="529.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="540.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="550.4" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<text x="560.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="571.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="581.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="592.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="602.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">=</text>
+<text x="612.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">O</text>
+<text x="623.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="633.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">N</text>
+<text x="644.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">=</text>
+<text x="654.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="664.8" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<text x="675.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="685.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">c</text>
+<text x="696.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="706.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">o</text>
+<text x="716.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">[</text>
+<text x="727.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">n</text>
+<text x="737.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">H</text>
+<text x="748.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">]</text>
+<text x="758.4" y="522.0" class="mono" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">1</text>
+<text x="768.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="779.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="789.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="800.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="810.4" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="820.8" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">(</text>
+<text x="831.2" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+<text x="841.6" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">)</text>
+<text x="852.0" y="522.0" class="mono" font-size="10.2" font-weight="400" fill="#0f172a" text-anchor="middle">C</text>
+</svg>

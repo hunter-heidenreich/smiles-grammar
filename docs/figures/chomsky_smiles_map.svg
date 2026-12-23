@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="Chomsky memory ladder and 3-tier SMILES boundary">
+<title>Chomsky memory ladder and 3-tier SMILES boundary</title>
+<style>
+  .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+</style>
+<rect x="0.5" y="0.5" width="919" height="419" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28.0" y="34.0" class="sans" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start">Chomsky Memory Ladder Mapped to the 3-Tier SMILES Boundary</text>
+<text x="28.0" y="54.0" class="sans" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">At fixed k = 100 ring labels, all three OpenSMILES tiers stay inside DCFL. Unbounded graph properties break out to CSL.</text>
+<text x="28.0" y="86.0" class="sans" font-size="10.5" font-weight="700" fill="#475569" text-anchor="start">1. LEFT-TO-RIGHT MEMORY LADDER</text>
+<rect x="28" y="98" width="372" height="64" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="28" y="98" width="6" height="64" rx="3" fill="#dc2626"/>
+<text x="46.0" y="123.0" class="sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">CSL  (Context-Sensitive)</text>
+<text x="46.0" y="144.0" class="sans" font-size="11" font-weight="400" fill="#475569" text-anchor="start">O(n) scratchpad  •  e.g. aⁿbⁿcⁿ, copy ww</text>
+<rect x="28" y="172" width="372" height="64" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<rect x="28" y="172" width="6" height="64" rx="3" fill="#d97706"/>
+<text x="46.0" y="197.0" class="sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">CFL  (Context-Free)</text>
+<text x="46.0" y="218.0" class="sans" font-size="11" font-weight="400" fill="#475569" text-anchor="start">1 stack + guessing  •  e.g. palin. abba</text>
+<rect x="28" y="246" width="372" height="64" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="28" y="246" width="6" height="64" rx="3" fill="#2563eb"/>
+<text x="46.0" y="271.0" class="sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">DCFL  (Deterministic CF)</text>
+<text x="46.0" y="292.0" class="sans" font-size="11" font-weight="400" fill="#475569" text-anchor="start">1 stack, zero guessing  •  e.g. ab#ba, JSON</text>
+<rect x="28" y="320" width="372" height="64" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+<rect x="28" y="320" width="6" height="64" rx="3" fill="#0d9488"/>
+<text x="46.0" y="345.0" class="sans" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Regular</text>
+<text x="46.0" y="366.0" class="sans" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Finite switches, no stack  •  e.g. regex</text>
+<text x="214.0" y="404.0" class="sans" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle">Regular  ⊂  DCFL  ⊂  CFL  ⊂  CSL</text>
+<text x="452.0" y="86.0" class="sans" font-size="10.5" font-weight="700" fill="#475569" text-anchor="start">2. SMILES VALIDITY LAYERS</text>
+<rect x="452" y="98" width="440" height="84" rx="8" fill="#fee2e2" fill-opacity="0.45" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="466.0" y="118.0" class="sans" font-size="12" font-weight="700" fill="#dc2626" text-anchor="start">Outside CFL (CSL)</text>
+<text x="466.0" y="138.0" class="sans" font-size="11" font-weight="400" fill="#0f172a" text-anchor="start">• Unbounded ring labels (%12345…)</text>
+<text x="466.0" y="155.0" class="sans" font-size="11" font-weight="400" fill="#0f172a" text-anchor="start">• Unbounded SSSR aromaticity  (Θ-graph: a &lt; b ∧ a &lt; c)</text>
+<text x="466.0" y="172.0" class="sans" font-size="11" font-weight="400" fill="#0f172a" text-anchor="start">• Canonicalization  •  Global unbounded charge = 0</text>
+<path d="M 672 206 L 672 186" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3" fill="none"/>
+<polygon points="672,182 667,190 677,190" fill="#dc2626"/>
+<rect x="452" y="206" width="440" height="178" rx="10" fill="#dbeafe" fill-opacity="0.38" stroke="#2563eb" stroke-width="1.5"/>
+<text x="466.0" y="226.0" class="sans" font-size="12" font-weight="700" fill="#2563eb" text-anchor="start">Inside DCFL at fixed k = 100  (2^Ω(k) flattened size)</text>
+<rect x="466" y="238" width="412" height="40" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="478.0" y="255.0" class="sans" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">Tier 3: Chemical semantics</text>
+<text x="478.0" y="270.0" class="sans" font-size="10.2" font-weight="400" fill="#475569" text-anchor="start">Valence, Kekulé, Hückel 4n+2 (CMSO₂)</text>
+<rect x="742" y="248" width="126" height="20" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="805.0" y="262.0" class="mono" font-size="9.2" font-weight="600" fill="#7c3aed" text-anchor="middle">tw ≤ 3k+1 → CMSO₂</text>
+<rect x="466" y="286" width="412" height="40" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+<text x="478.0" y="303.0" class="sans" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">Tier 2: Graph encoding</text>
+<text x="478.0" y="318.0" class="sans" font-size="10.2" font-weight="400" fill="#475569" text-anchor="start">Ring balance (standalone Regular), simple graph</text>
+<rect x="742" y="296" width="126" height="20" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="805.0" y="310.0" class="mono" font-size="9.2" font-weight="600" fill="#0d9488" text-anchor="middle">no C11 / C12CC12</text>
+<rect x="466" y="334" width="412" height="40" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="478.0" y="351.0" class="sans" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">Tier 1: String syntax</text>
+<text x="478.0" y="366.0" class="sans" font-size="10.2" font-weight="400" fill="#475569" text-anchor="start">Tokens, left-factored bonds, balanced (...)</text>
+<rect x="742" y="344" width="126" height="20" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="805.0" y="358.0" class="mono" font-size="9.2" font-weight="600" fill="#2563eb" text-anchor="middle">LL(1) parser</text>
+<line x1="400" y1="130" x2="448" y2="130" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+<polygon points="452,130 444,125 444,135" fill="#dc2626"/>
+<line x1="400" y1="278" x2="448" y2="278" stroke="#2563eb" stroke-width="1.5"/>
+<polygon points="452,278 444,273 444,283" fill="#2563eb"/>
+<text x="672" y="404" font-size="10.2" font-weight="400" fill="#475569" text-anchor="middle" class="sans">Standalone L<tspan dy="3" font-size="7.5">bal</tspan><tspan dy="-3"> </tspan>ignores parens and sits in Regular; cumulative validity sits in DCFL.</text>
+</svg>

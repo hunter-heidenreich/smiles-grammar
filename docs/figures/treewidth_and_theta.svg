@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 355" width="920" height="355" role="img" aria-label="Treewidth boundary cut and SSSR theta graph">
+<title>Treewidth boundary cut and SSSR theta graph</title>
+<style>
+  .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+</style>
+<rect x="0.5" y="0.5" width="919" height="354" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28.0" y="34.0" class="sans" font-size="15.5" font-weight="700" fill="#0f172a" text-anchor="start">Bounded Parse Cuts (Naphthalene) vs. Unbounded SSSR (Θ-Graph)</text>
+<rect x="24" y="54" width="424" height="278" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="42.0" y="78.0" class="sans" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">A. Parse-Tree Cut on Naphthalene  (c1ccc2ccccc2c1)</text>
+<text x="42.0" y="96.0" class="sans" font-size="10.8" font-weight="400" fill="#475569" text-anchor="start">Only currently open ring atoms cross the boundary → finite summary DP.</text>
+<line x1="152.2" y1="175.0" x2="152.2" y2="221.0" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="152.2" y1="221.0" x2="192.0" y2="244.0" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="192.0" y1="244.0" x2="231.8" y2="221.0" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="231.8" y1="221.0" x2="271.7" y2="244.0" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="271.7" y1="244.0" x2="311.5" y2="221.0" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="311.5" y1="221.0" x2="311.5" y2="175.0" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="311.5" y1="175.0" x2="271.7" y2="152.0" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="271.7" y1="152.0" x2="231.8" y2="175.0" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="231.8" y1="175.0" x2="192.0" y2="152.0" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="152.2" y1="175.0" x2="192.0" y2="152.0" stroke="#2563eb" stroke-width="3.8" stroke-linecap="round"/>
+<line x1="231.8" y1="221.0" x2="231.8" y2="175.0" stroke="#d97706" stroke-width="3.8" stroke-linecap="round"/>
+<path d="M 148.1 137.5 L 172.1 163.5 Q 221.8 196.0, 231.8 198.0 Q 267.8 202.0, 337.5 198.0" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-dasharray="6,4"/>
+<rect x="70" y="114" width="122" height="20" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+<text x="131.0" y="128.0" class="sans" font-size="9.4" font-weight="700" fill="#dc2626" text-anchor="middle">parse cut (≤ k open)</text>
+<circle cx="192.0" cy="152.0" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="192.0" y="155.5" class="mono" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">c</text>
+<circle cx="231.8" cy="175.0" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="231.8" y="178.5" class="mono" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">c</text>
+<circle cx="231.8" cy="221.0" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="231.8" y="224.5" class="mono" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">c</text>
+<circle cx="192.0" cy="244.0" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="192.0" y="247.5" class="mono" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">c</text>
+<circle cx="152.2" cy="221.0" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="152.2" y="224.5" class="mono" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">c</text>
+<circle cx="152.2" cy="175.0" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="152.2" y="178.5" class="mono" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">c</text>
+<circle cx="271.7" cy="152.0" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="271.7" y="155.5" class="mono" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">c</text>
+<circle cx="311.5" cy="175.0" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="311.5" y="178.5" class="mono" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">c</text>
+<circle cx="311.5" cy="221.0" r="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="311.5" y="224.5" class="mono" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">c</text>
+<circle cx="271.7" cy="244.0" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="271.7" y="247.5" class="mono" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">c</text>
+<text x="178.1" y="183.5" class="sans" font-size="9.2" font-weight="700" fill="#2563eb" text-anchor="middle">ring 1</text>
+<text x="223.8" y="210.0" class="sans" font-size="9.2" font-weight="700" fill="#d97706" text-anchor="end">ring 2</text>
+<text x="319.5" y="188.0" class="sans" font-size="8.8" font-weight="600" fill="#475569" text-anchor="start">active</text>
+<text x="136.0" y="274.0" class="sans" font-size="10.1" font-weight="600" fill="#475569" text-anchor="middle">Already parsed (c1ccc2cc)</text>
+<text x="350.0" y="128.0" class="sans" font-size="9.8" font-weight="600" fill="#475569" text-anchor="middle">Remaining suffix (ccc2c1)</text>
+<text x="236.0" y="306.0" class="sans" font-size="10.8" font-weight="700" fill="#2563eb" text-anchor="middle">Parse-tree treewidth ≤ 3k + 1  ⇒  Courcelle (CMSO₂) stays in DCFL</text>
+<rect x="472" y="54" width="424" height="278" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="490.0" y="78.0" class="sans" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">B. Unbounded SSSR on a Θ-Graph  (Non-CF)</text>
+<text x="490.0" y="96.0" class="sans" font-size="10.8" font-weight="400" fill="#475569" text-anchor="start">3 parallel chains of lengths a, b, c form 3 cycles: a+b, a+c, b+c.</text>
+<path d="M 556.0 196.0 C 586.0 104.0, 782.0 104.0, 812.0 196.0" stroke="#0d9488" stroke-width="3.2" fill="none" stroke-dasharray="7,4"/>
+<line x1="556.0" y1="196.0" x2="812.0" y2="196.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 556.0 196.0 C 586.0 288.0, 782.0 288.0, 812.0 196.0" stroke="#7c3aed" stroke-width="3.2" fill="none" stroke-dasharray="7,4"/>
+<circle cx="556.0" cy="196.0" r="12" fill="#0f172a"/>
+<text x="556.0" y="200.0" class="mono" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">J</text>
+<circle cx="812.0" cy="196.0" r="12" fill="#0f172a"/>
+<text x="812.0" y="200.0" class="mono" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">J</text>
+<rect x="640" y="118" width="88" height="22" rx="11" fill="#ccfbf1" stroke="#0d9488"/>
+<text x="684.0" y="133.0" class="mono" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">length b</text>
+<rect x="634" y="185" width="100" height="22" rx="11" fill="#fee2e2" stroke="#dc2626"/>
+<text x="684.0" y="200.0" class="mono" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">length a</text>
+<rect x="640" y="252" width="88" height="22" rx="11" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="684.0" y="267.0" class="mono" font-size="10.5" font-weight="700" fill="#7c3aed" text-anchor="middle">length c</text>
+<text x="684.0" y="296.0" class="sans" font-size="10.8" font-weight="700" fill="#0f172a" text-anchor="middle">Arm a is in both smallest rings  ⟺  a &lt; b  ∧  a &lt; c</text>
+<text x="684.0" y="314.0" class="sans" font-size="10.2" font-weight="400" fill="#dc2626" text-anchor="middle">1 stack cannot compare 3 arbitrary lengths in lockstep</text>
+</svg>
