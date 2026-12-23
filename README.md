@@ -8,7 +8,7 @@
 
 Executable OpenSMILES parser, greedy low-cutwidth DFS linearizer, factorized incremental token mask, and cross-toolkit differential probe. Zero runtime dependencies (Python 3.12+), built as the companion codebase for [**Is SMILES Context-Free? SMILES in the Chomsky Hierarchy**](https://hunterheidenreich.com/posts/is-smiles-context-free/).
 
-Fixed-$k$ OpenSMILES ($k = 100$ ring-closure slots) sits inside **DCFL**, but flattening all 100 slots into one grammar or automaton blows up as $2^{\Omega(k)}$ ($\approx 8^{100}$ states). This repository implements the compact factorized alternative and tests three empirical questions across **177.6M molecules** and **seven independent SMILES parsers**.
+With fixed $k = 100$ ring-closure slots, OpenSMILES sits inside **DCFL**, but flattening all 100 slots into one grammar or automaton blows up as $2^{\Omega(k)}$ ($\approx 8^{100}$ states). This repository implements the compact factorized alternative and tests three empirical questions across **177.6M molecules** and **seven independent SMILES parsers**.
 
 <p align="center">
   <img src="docs/figures/chomsky_smiles_map.svg" alt="Chomsky memory ladder mapped to the 3-tier OpenSMILES validity boundary" width="820">
@@ -38,9 +38,8 @@ print(low_cut, working_memory_metrics(low_cut).max_branch_depth)
 mask = IncrementalSmilesMask(vocab=KEKULE_VOCAB)
 for tok in ("C", "N", "1", "C", "=", "N", "C", "2"):
     assert mask.step(tok)
-print(
-    len(mask.valid_next_tokens(max_remaining_tokens=4)), "of", len(KEKULE_VOCAB), "tokens allowed"
-)
+allowed = mask.valid_next_tokens(max_remaining_tokens=4)
+print(f"{len(allowed)} of {len(KEKULE_VOCAB)} tokens allowed")
 # 16 of 45 tokens allowed
 ```
 
@@ -192,7 +191,8 @@ GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff). I
 }
 
 @software{heidenreich2026smilesgrammarcode,
-  title   = {smiles-grammar: Executable {OpenSMILES} Grammar, Low-Cutwidth Linearizer, Factorized Incremental Mask, and Empirical Probes},
+  title   = {smiles-grammar: Executable {OpenSMILES} Grammar, Low-Cutwidth
+             Linearizer, Factorized Incremental Mask, and Empirical Probes},
   author  = {Heidenreich, Hunter},
   year    = {2026},
   version = {0.1.0},
