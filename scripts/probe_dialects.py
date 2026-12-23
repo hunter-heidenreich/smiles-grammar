@@ -350,13 +350,13 @@ def _probe_indigo_batch(smiles_list: list[str]) -> list[ToolkitResult]:
             if mol is None or mol.countAtoms() == 0:
                 out.append(ToolkitResult(False))
                 continue
-            counts: Counter[str] = Counter()
-            for atom in mol.iterateAtoms():
-                counts[atom.symbol()] += 1
-                h = atom.countImplicitHydrogens()
-                if h:
-                    counts["H"] += h
-            formula = _hill_formula(dict(counts))
+            if mol.checkBadValence():
+                out.append(ToolkitResult(False))
+                continue
+            try:
+                formula = _normalize_formula_string(mol.grossFormula().replace(" ", ""))
+            except Exception:
+                formula = None
             try:
                 inchi = indigo_inchi.getInchi(mol) or None
             except Exception:

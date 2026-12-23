@@ -45,17 +45,17 @@ print(f"{len(allowed)} of {len(KEKULE_VOCAB)} tokens allowed")
 
 ## Key Findings
 
-Complete tables, histograms, and witness SMILES live in [`docs/results.md`](docs/results.md). Additional standalone figures: [`treewidth_and_theta.svg`](docs/figures/treewidth_and_theta.svg) and [`traversal_2d_comparison.svg`](docs/figures/traversal_2d_comparison.svg).
+Complete tables, histograms, and witness SMILES live in [`docs/results.md`](docs/results.md); revision history lives in [`CHANGELOG.md`](CHANGELOG.md). Additional standalone figures: [`treewidth_and_theta.svg`](docs/figures/treewidth_and_theta.svg) and [`traversal_2d_comparison.svg`](docs/figures/traversal_2d_comparison.svg).
 
 ### 1. Seven-toolkit dialect & differential audit (`scripts/probe_dialects.py`)
 
 Compares the baseline OpenSMILES validator (`ref`) against `rdkit`, `openbabel-wheel`, `epam-indigo`, `chython`, `pysmiles`, `selfies` (`strict=False`), and Node.js `openchemlib` on `n = 105` curated edge cases, `n = 1,000` unique template fuzz inputs, full `CycPeptMPDB` (`n = 7,451`), and five real-corpus random samples (`n = 10,000` each).
 
-- **Chython `3.9`** silently drops, adds, or inverts tetrahedral stereochemistry (`/t`, `/m`-normalized) on **3.88%** solo of chiral COCONUT natural products (`296/7,629`; total `/t` div `299/7,629 = 3.92%` across all four InChI toolkits), **10.76%** (`182/1,691`) of chiral PubChem `k_eff >= 8` cages, and **3.18%** (`68/2,139`) of chiral PubChem stride-100K entries.
-- **Indigo `1.49.0`** raises implicit-H errors on **3.21%** (`239/7,451`) of full CycPeptMPDB cyclic peptides (`200` aromatic N, `39` aromatic S) and `1/10,000` GDB-17 (`Cc1ccc2nc(ncc2=N)ncc[nH]c1O`).
-- **OpenBabel `3.1.1.23`** parses `[C+0]`, `[N+0]`, `[O+0]`, `[P+0]`, and `[CH3+0]` as `+1`, and `[C-0]` as `-1`.
+- **Chython `3.9` (3D stereo policy split):** differs from drawn-parity InChI `/t` (`/m`-normalized) on **3.88%** solo of chiral COCONUT natural products (`296/7,629`; total `/t` div `299/7,629 = 3.92%` across all four InChI toolkits), **10.76%** (`182/1,691`) of chiral PubChem `k_eff >= 8` cages, and **3.18%** (`68/2,139`) of chiral PubChem stride-100K entries due to intentional 3D coupled-bridgehead realizability validation (`284/285` COCONUT, `53/53` PubChem stride, `192/193` PubChem tail diffs; logged in `mol.log` as `stereo:bridgehead-unrealisable`). The featured COCONUT witness fails RDKit 3D ETKDG embedding (`EmbedMolecule == -1`).
+- **Indigo `1.49.0`:** passes **`7,451/7,451`** (`100.0%`) CycPeptMPDB cyclic peptides via `checkBadValence()` + `grossFormula()` (only PySMILES rejects `9`), and rejects `1/10,000` GDB-17 (`Cc1ccc2nc(ncc2=N)ncc[nH]c1O`) under default `dearomatize-verification=True` (passes when `False`).
+- **Valid-input silent bugs:** **RDKit `2026.9.3`** inverts 3-coordinate lone-pair stereocenters (`[S@@+]`/`[O-]`, `[N@@]`, sulfoniums, phosphines) when a ring-closure digit sits on the stereocenter; **OpenBabel `3.1.1.23`** parses `[C+0]`, `[N+0]`, `[O+0]`, `[P+0]`, and `[CH3+0]` as `+1`, and `[C-0]` as `-1`; **OpenChemLib `9.26.0`** drops H on `[HH]`/`[2HH]` and adds H on `[Al]`/`[AlH0]` (note: `+0`/`-0` H-drop is intentional SMARTS query-feature mode); **PySMILES `2.1.1`** adds a spurious H to heterofullerene `C59S` (`C59HS`).
 - **Mismatched ring closures** (`C-1CCC=1`) split silently (`C4H8` vs `C4H6` vs reject); `C/1CCCCCCC/C=C/1` splits 3 ways on `/b` (`/b2-1-`, `/b2-1+`, dropped).
-- **`tmQMg` (`n = 10,000`, naive `->`/`<-` to `-` substitution):** toolkits disagree on accept/reject for `9,882/10,000` (`98.8%`), formula for `3,632/10,000` (`36.3%`), and InChI for `6,715/10,000` (`67.2%`). Naive string replacement preserves 2D coordination-graph topology for `probe_cutwidth.py` without adjusting L-type donor covalent valence or charges, which drives part of the downstream dialect split (RDKit rejects `62.1%`).
+- **`tmQMg` (`n = 10,000`, naive `->`/`<-` to `-` substitution):** toolkits disagree on accept/reject for `9,876/10,000` (`98.8%`), formula for `3,652/10,000` (`36.5%`), and InChI for `6,770/10,000` (`67.7%`). Naive string replacement preserves 2D coordination-graph topology for `probe_cutwidth.py` without adjusting L-type donor covalent valence or charges, which drives part of the downstream dialect split (RDKit rejects `62.1%`).
 
 <p align="center">
   <img src="docs/figures/toolkit_divergences.svg" alt="Accept rates and silent formula or InChI divergences across seven SMILES parsers" width="820">
@@ -195,7 +195,7 @@ GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff). I
              Linearizer, Factorized Incremental Mask, and Empirical Probes},
   author  = {Heidenreich, Hunter},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.1.1},
   url     = {https://github.com/hunter-heidenreich/smiles-grammar},
   license = {MIT}
 }

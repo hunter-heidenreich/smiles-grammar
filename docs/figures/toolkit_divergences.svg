@@ -36,10 +36,10 @@
 <text x="106.0" y="207.0" class="sans" font-size="10.8" font-weight="600" fill="#0f172a" text-anchor="end">Indigo</text>
 <rect x="114.0" y="194" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
 <rect x="114.0" y="206" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
-<rect x="114.0" y="194" width="181.3" height="10" rx="2" fill="#2563eb"/>
-<rect x="114.0" y="206" width="94.9" height="10" rx="2" fill="#d97706"/>
-<text x="300.3" y="203.0" class="mono" font-size="9.2" font-weight="400" fill="#2563eb" text-anchor="start">65.7%</text>
-<text x="213.9" y="215.0" class="mono" font-size="9.2" font-weight="400" fill="#d97706" text-anchor="start">34.4%</text>
+<rect x="114.0" y="194" width="197.1" height="10" rx="2" fill="#2563eb"/>
+<rect x="114.0" y="206" width="98.5" height="10" rx="2" fill="#d97706"/>
+<text x="316.1" y="203.0" class="mono" font-size="9.2" font-weight="400" fill="#2563eb" text-anchor="start">71.4%</text>
+<text x="217.5" y="215.0" class="mono" font-size="9.2" font-weight="400" fill="#d97706" text-anchor="start">35.7%</text>
 <text x="106.0" y="238.0" class="sans" font-size="10.8" font-weight="600" fill="#0f172a" text-anchor="end">RDKit</text>
 <rect x="114.0" y="225" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
 <rect x="114.0" y="237" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
@@ -78,24 +78,24 @@
 <text x="574.0" y="114.0" class="sans" font-size="9.9" font-weight="600" fill="#0f172a" text-anchor="end">tmQMg (10K)</text>
 <rect x="582.0" y="101" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
 <rect x="582.0" y="113" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
-<rect x="582.0" y="101" width="143.1" height="10" rx="2" fill="#dc2626"/>
-<rect x="582.0" y="113" width="265.0" height="10" rx="2" fill="#7c3aed"/>
-<text x="730.1" y="110.0" class="mono" font-size="9.0" font-weight="400" fill="#dc2626" text-anchor="start">36.3%</text>
-<text x="852.0" y="122.0" class="mono" font-size="9.0" font-weight="400" fill="#7c3aed" text-anchor="start">67.2%</text>
+<rect x="582.0" y="101" width="143.9" height="10" rx="2" fill="#dc2626"/>
+<rect x="582.0" y="113" width="266.9" height="10" rx="2" fill="#7c3aed"/>
+<text x="730.9" y="110.0" class="mono" font-size="9.0" font-weight="400" fill="#dc2626" text-anchor="start">36.5%</text>
+<text x="853.9" y="122.0" class="mono" font-size="9.0" font-weight="400" fill="#7c3aed" text-anchor="start">67.7%</text>
 <text x="574.0" y="145.0" class="sans" font-size="9.9" font-weight="600" fill="#0f172a" text-anchor="end">Template fuzz (1K)</text>
 <rect x="582.0" y="132" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
 <rect x="582.0" y="144" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
-<rect x="582.0" y="132" width="126.6" height="10" rx="2" fill="#dc2626"/>
-<rect x="582.0" y="144" width="96.2" height="10" rx="2" fill="#7c3aed"/>
-<text x="713.6" y="141.0" class="mono" font-size="9.0" font-weight="400" fill="#dc2626" text-anchor="start">32.1%</text>
-<text x="683.2" y="153.0" class="mono" font-size="9.0" font-weight="400" fill="#7c3aed" text-anchor="start">24.4%</text>
+<rect x="582.0" y="132" width="127.0" height="10" rx="2" fill="#dc2626"/>
+<rect x="582.0" y="144" width="99.0" height="10" rx="2" fill="#7c3aed"/>
+<text x="714.0" y="141.0" class="mono" font-size="9.0" font-weight="400" fill="#dc2626" text-anchor="start">32.2%</text>
+<text x="686.0" y="153.0" class="mono" font-size="9.0" font-weight="400" fill="#7c3aed" text-anchor="start">25.1%</text>
 <text x="574.0" y="176.0" class="sans" font-size="9.9" font-weight="600" fill="#0f172a" text-anchor="end">Curated (105)</text>
 <rect x="582.0" y="163" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
 <rect x="582.0" y="175" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
-<rect x="582.0" y="163" width="44.9" height="10" rx="2" fill="#dc2626"/>
-<rect x="582.0" y="175" width="48.9" height="10" rx="2" fill="#7c3aed"/>
-<text x="631.9" y="172.0" class="mono" font-size="9.0" font-weight="400" fill="#dc2626" text-anchor="start">11.4%</text>
-<text x="635.9" y="184.0" class="mono" font-size="9.0" font-weight="400" fill="#7c3aed" text-anchor="start">12.4%</text>
+<rect x="582.0" y="163" width="48.9" height="10" rx="2" fill="#dc2626"/>
+<rect x="582.0" y="175" width="52.4" height="10" rx="2" fill="#7c3aed"/>
+<text x="635.9" y="172.0" class="mono" font-size="9.0" font-weight="400" fill="#dc2626" text-anchor="start">12.4%</text>
+<text x="639.4" y="184.0" class="mono" font-size="9.0" font-weight="400" fill="#7c3aed" text-anchor="start">13.3%</text>
 <text x="574.0" y="207.0" class="sans" font-size="9.9" font-weight="600" fill="#0f172a" text-anchor="end">COCONUT (10K)</text>
 <rect x="582.0" y="194" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
 <rect x="582.0" y="206" width="276.0" height="10" rx="2" fill="#f1f5f9"/>
@@ -133,6 +133,6 @@
 <text x="44.0" y="413.0" class="sans" font-size="9.8" font-weight="700" fill="#475569" text-anchor="start">Same malformed input:</text>
 <text x="172.0" y="413.0" class="mono" font-size="10.6" font-weight="700" fill="#0f172a" text-anchor="start">C-1CCC=1</text>
 <text x="238.0" y="413.0" class="sans" font-size="9.2" font-weight="400" fill="#0f172a" text-anchor="start">→  RDKit/Chython/OCL: C4H8  •  OpenBabel: C4H6  •  Indigo/PySMILES/SELFIES: reject   (C/1CCCCCCC/C=C/1: /b2-1- vs /b2-1+ vs dropped)</text>
-<text x="44.0" y="432.0" class="sans" font-size="9.0" font-weight="600" fill="#dc2626" text-anchor="start">Valid-input bugs: Chython 3.9 /t stereo on 3.9% of chiral COCONUT (296/7,629) &amp; 10.8% of chiral PubChem cages (182/1,691)  •  Indigo 1.49.0 on 3.2% of CycPeptMPDB (239/7,451)</text>
-<text x="44.0" y="449.0" class="sans" font-size="9.0" font-weight="600" fill="#475569" text-anchor="start">OpenBabel 3.1.1.23: [C+0]→+1, [C-0]→-1  •  OpenChemLib 9.26.0: drops H on [HH], adds H on [Al]  •  COCONUT: 1 RDKit sulfoxide + 2 aziridine /t splits</text>
+<text x="44.0" y="432.0" class="sans" font-size="9.0" font-weight="600" fill="#2563eb" text-anchor="start">3D stereo policy split: Chython 3.9 heals coupled bridgeheads (3.88% solo chiral COCONUT; 10.76% chiral PubChem cages)</text>
+<text x="44.0" y="449.0" class="sans" font-size="9.0" font-weight="600" fill="#dc2626" text-anchor="start">Valid-input bugs: RDKit lone-pair ring-closure flip ([S@@+]/[N@@])  •  OpenBabel [C±0]→±1  •  OCL [HH]/[Al]  •  PySMILES C59S</text>
 </svg>

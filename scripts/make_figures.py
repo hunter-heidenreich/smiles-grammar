@@ -539,7 +539,7 @@ def make_toolkit_divergences() -> str:
         ("OpenBabel", 93.3, 86.5),
         ("OpenChemLib", 90.5, 80.6),
         ("Chython", 85.7, 79.9),
-        ("Indigo", 65.7, 34.4),
+        ("Indigo", 71.4, 35.7),
         ("RDKit", 65.7, 34.8),
         ("PySMILES", 58.1, 41.0),
         ("SELFIES*", 57.1, 40.0),
@@ -589,9 +589,9 @@ def make_toolkit_divergences() -> str:
     lines.append(_text(818, 83, "InChI (4)", size=10, fill=INK))
 
     suites = [
-        ("tmQMg (10K)", 36.3, 67.2),
-        ("Template fuzz (1K)", 32.1, 24.4),
-        ("Curated (105)", 11.4, 12.4),
+        ("tmQMg (10K)", 36.5, 67.7),
+        ("Template fuzz (1K)", 32.2, 25.1),
+        ("Curated (105)", 12.4, 13.3),
         ("COCONUT (10K)", 0.0, 3.0),
         ("PubChem k≥8 (10K)", 0.2, 1.9),
         ("PubChem 100K (10K)", 0.1, 0.7),
@@ -680,10 +680,10 @@ def make_toolkit_divergences() -> str:
         _text(
             44,
             432,
-            "Valid-input bugs: Chython 3.9 /t stereo on 3.9% of chiral COCONUT (296/7,629) & "
-            "10.8% of chiral PubChem cages (182/1,691)  •  Indigo 1.49.0 on 3.2% of CycPeptMPDB (239/7,451)",
+            "3D stereo policy split: Chython 3.9 heals coupled bridgeheads "
+            "(3.88% solo chiral COCONUT; 10.76% chiral PubChem cages)",
             size=9.0,
-            fill=RED,
+            fill=BLUE,
             weight="600",
         )
     )
@@ -691,10 +691,10 @@ def make_toolkit_divergences() -> str:
         _text(
             44,
             449,
-            "OpenBabel 3.1.1.23: [C+0]→+1, [C-0]→-1  •  OpenChemLib 9.26.0: drops H on [HH], adds H on [Al]  •  "
-            "COCONUT: 1 RDKit sulfoxide + 2 aziridine /t splits",
+            "Valid-input bugs: RDKit lone-pair ring-closure flip ([S@@+]/[N@@])  •  "
+            "OpenBabel [C±0]→±1  •  OCL [HH]/[Al]  •  PySMILES C59S",
             size=9.0,
-            fill=MUTED,
+            fill=RED,
             weight="600",
         )
     )

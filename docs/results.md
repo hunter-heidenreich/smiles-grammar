@@ -340,14 +340,14 @@ uv run --extra toolkits python scripts/probe_dialects.py
 | `openbabel` (`3.1.1.23`) | 98 / 105 | 93.3% |
 | `openchemlib` (`9.26.0`, Node) | 95 / 105 | 90.5% |
 | `chython` (`3.9`) | 90 / 105 | 85.7% |
-| `indigo` (`1.49.0`) | 69 / 105 | 65.7% |
+| `indigo` (`1.49.0`) | 75 / 105 | 71.4% |
 | `rdkit` (`2026.9.3`) | 69 / 105 | 65.7% |
 | `pysmiles` (`2.1.1`) | 61 / 105 | 58.1% |
 | `selfies` (`2.2.0`, `strict=False`) | 60 / 105 | 57.1% |
 
-- **Accept/reject disagreements:** **72 / 105** incl. `ref` (**68 / 105** among the 7 toolkits alone).
-- **Silent FORMULA divergences:** **12** (`bond_mismatch: 3`, `wildcard: 3`, `aromatic: 2`, `dative: 2`, `isotope: 2`).
-- **Silent InChI divergences (4 InChI toolkits):** **13** (`formula: 8`, `charge(/q): 2`, `stereo_tet(/t): 2`, `stereo_db(/b): 1`).
+- **Accept/reject disagreements:** **71 / 105** incl. `ref` (**66 / 105** among the 7 toolkits alone).
+- **Silent FORMULA divergences:** **13** (`bond_mismatch: 3`, `wildcard: 3`, `aromatic: 3`, `dative: 2`, `isotope: 2`; using Indigo's `checkBadValence()` + `grossFormula()` API adds `n1cccc1`: `indigo` `C4H5N` vs `chython`/`openbabel`/`openchemlib` `C4H4N`).
+- **Silent InChI divergences (4 InChI toolkits):** **14** (`formula: 9`, `charge(/q): 2`, `stereo_tet(/t): 2`, `stereo_db(/b): 1`).
 - **Chiral (`@`/`@@`):** `8 / 105` (`7.6%`); `/t` divergences on chiral cases: `2 / 8` (`25.0%`).
 
 Notable concrete disagreements from the curated suite:
@@ -358,11 +358,11 @@ Notable concrete disagreements from the curated suite:
 | `double_triple_mismatch` | `C=1CCC#1` | `chython`/`openchemlib`/`rdkit`: **`C4H6`**; `openbabel`: **`C4H4`**; `indigo`/`pysmiles`/`selfies`: reject |
 | `arom_double_single_mismatch` | `c=1ccccc-1` | `chython`: **`C6H6`**; `openbabel`/`openchemlib`/`rdkit`: **`C6H4`**; `indigo`/`pysmiles`/`selfies`: reject |
 | `acyclic_aromatic_chain` | `cccc` | **3-way formula split:** `indigo` **`C4H10`**, `chython` **`C4H8`**, `openbabel`/`openchemlib`/`pysmiles` **`C4H6`**; `rdkit`/`selfies`: reject |
-| `aliphatic_colon_bond` | `C:C` | `chython`/`openbabel`/`pysmiles`: **`C2H6`**; `openchemlib`/`rdkit`: **`C2H4`**; `indigo`: rejects |
+| `aliphatic_colon_bond` | `C:C` | `chython`/`openbabel`/`pysmiles`: **`C2H6`**; `indigo`/`openchemlib`/`rdkit`: **`C2H4`** |
 | `ez_ring_closure_conflict` | `C/1CCCCCCC/C=C/1` | **3-way `/b` stereo split:** `chython` **`/b2-1-`** (*Z*), `rdkit` **`/b2-1+`** (*E*), `openbabel` **drops `/b`**; `indigo`: rejects |
 | `stereo_allene_al1` | `CC=[C@AL1]=CC` | `chython`: emits **`/t5-/m0/s1`**; `indigo`/`rdkit`: accept and drop `/t`; `openbabel`/`pysmiles`/`selfies`: reject |
 | `charge_plus_0` / `charge_minus_0` | `[C+0]`, `[C-0]` | **OpenBabel bug:** parses `[C+0]`, `[N+0]`, `[O+0]`, `[P+0]`, `[CH3+0]` as **`+1`** (`/q+1`) and `[C-0]` as **`-1`** (`/q-1`). `chython`/`indigo`/`rdkit` return charge `0` |
-| `percent100_lexer_collision` | `C%10CC0CCC%100` | `indigo` rejects; all other 6 toolkits and `ref` accept as bicyclo[2.2.0]hexane |
+| `percent100_lexer_collision` | `C%10CC0CCC%100` | `indigo` rejects with `cycle number 0 is not allowed` (legacy `1..99` ban; `C%10CC1CCC%101` passes); all other 6 toolkits and `ref` accept as bicyclo[2.2.0]hexane |
 | `parenthesized_rnum_ext` | `C%(100)CCC%(100)` | `chython`/`indigo`/`openbabel`/`openchemlib`/`rdkit` accept; `ref`/`pysmiles`/`selfies` reject |
 | `quadruple_bond_dollar` / `mo` | `C$C`, `[Mo]$[Mo]` | `openbabel`/`openchemlib`/`pysmiles`/`rdkit`/`ref` accept; `chython`/`indigo`/`selfies` reject |
 | `deuterium_heavy_water` / `legacy_d` | `[2H]O[2H]`, `[D]O[D]` | On `[2H]O[2H]`, `openchemlib` reports `D2O` vs `H2O`. On `[D]O[D]`, only `chython` (`OR2`) and `openchemlib` (`D2O`) accept |
@@ -377,17 +377,17 @@ uv run --extra toolkits python scripts/probe_dialects.py --fuzz 1000 --seed 42
 
 All `1,000` strings are **unique** across the 9 template families (~111 per family), with balanced aliasing and label-reuse templates plus `@`/`@@` and `-0` coverage.
 
-- **Accept counts:** `ref` `224 (22.4%)`, `openbabel` `865 (86.5%)`, `openchemlib` `806 (80.6%)`, `chython` `799 (79.9%)`, `pysmiles` `410 (41.0%)`, `selfies` `400 (40.0%)`, `rdkit` `348 (34.8%)`, `indigo` `344 (34.4%)`.
-- **Accept/reject disagreements:** **822 / 1,000** incl. `ref` (**797 / 1,000** toolkits only).
-- **Silent FORMULA divergences:** **321 / 1,000 (32.1%)** (`ring_bond_mismatch: 83`, `bracket_weird: 50`, `dot_ring: 47`, `syntax_edge: 47`, `aliasing_reuse: 42`, `valence_boundary: 20`, `simple_graph: 16`, `aromatic_hetero: 12`, `stereo_ring: 4`).
-- **Silent InChI divergences (4 InChI toolkits):** **244 / 1,000 (24.4%)** (`formula: 205`, `charge(/q): 22`, `hydrogens(/h): 10`, `stereo_db(/b): 7`).
+- **Accept counts:** `ref` `224 (22.4%)`, `openbabel` `865 (86.5%)`, `openchemlib` `806 (80.6%)`, `chython` `799 (79.9%)`, `pysmiles` `410 (41.0%)`, `selfies` `400 (40.0%)`, `indigo` `357 (35.7%)`, `rdkit` `348 (34.8%)`.
+- **Accept/reject disagreements:** **821 / 1,000** incl. `ref` (**795 / 1,000** toolkits only).
+- **Silent FORMULA divergences:** **322 / 1,000 (32.2%)** (`ring_bond_mismatch: 84`, `bracket_weird: 50`, `dot_ring: 47`, `syntax_edge: 47`, `aliasing_reuse: 42`, `valence_boundary: 20`, `simple_graph: 16`, `aromatic_hetero: 12`, `stereo_ring: 4`).
+- **Silent InChI divergences (4 InChI toolkits):** **251 / 1,000 (25.1%)** (`formula: 212`, `charge(/q): 22`, `hydrogens(/h): 10`, `stereo_db(/b): 7`).
 - Standout witnesses from this run:
   - `C-1COc=1`: `chython`/`rdkit` **`C3H6O`**, `openchemlib` **`C3H5O`**, `openbabel` **`C3H3O`** (3-way formula split across 4 InChI toolkits).
   - `C:1ccO1`: `chython`/`openchemlib` **`C3H3O`**, `indigo` **`C3H5O`**, `openbabel`/`pysmiles` **`C3H4O`**.
   - `C:1.C#1`: `chython` **`C2H6`**, `openchemlib`/`rdkit` **`C2H4`**, `openbabel` **`C2H2`**.
   - `C1CN%019OCCO9` (balanced alias + spiro reuse): `chython`/`openchemlib` **`C4H8NO2`**, `openbabel`/`pysmiles` **`C4H9NO2`**.
   - `[OH-0]=O`: `chython`/`indigo` `InChI=1S/HO2/c1-2/h1H`, `openbabel` `/q-1`, `openchemlib` drops explicit H (`O2`).
-  - `[0NH4+0]=O` / `[BH1+0]->[Fe]` / `[13BH2-0]`: `openchemlib` drops explicit H (`NO`, `BFe`, `B`).
+  - `[0NH4+0]=O` / `[BH1+0]->[Fe]` / `[13BH2-0]`: `openchemlib` drops explicit H (`NO`, `BFe`, `B`) because `SmilesAtomParser.java` intentionally treats explicit charge `0` as a SMARTS query feature (`cAtomQFNotChargeNeg | cAtomQFNotChargePos`).
   - `N\1=N\OCNOO\N=N\1`: `chython` **`b5-3-,6-4-`**, `rdkit` **`b5-3+,6-4+`**, `openbabel` drops `/b`.
   - `C<-O`: `chython`/`openchemlib` **`CH6O`**, `rdkit` **`CH5O`**, `pysmiles` **`CH4O`**.
 
@@ -398,21 +398,22 @@ All `1,000` strings are **unique** across the 9 template families (~111 per fami
 | PubChem stride-100K | 10,000 | 547 (5.5%) | 14* (0.14%) | **69 (0.69%)** | `pysmiles` rejects 546; `chython` `/t` **68/2,139 chiral (3.18%)**; 1 OB `[P+](=O)O` InChI `/q-1/p+2` |
 | PubChem `k_eff >= 8` tail | 10,000 | 927 (9.3%) | 22* (0.22%) | **191 (1.91%)** | `pysmiles` rejects 921; `chython` `/t` **182/1,691 chiral (10.76%)**; 9 `/b` (7 RDKit, 2 Indigo) |
 | COCONUT (2026-12) | 10,000 | 1,013 (10.1%) | 0* | **300 (3.00%)** | `pysmiles` rejects 1,013; `/t` **299/7,629 chiral (3.92%)** (296 Chython, 1 RDKit, 2 3-way); 1 Indigo `/b` |
-| CycPeptMPDB (full) | 7,451 | 248 (3.3%) | 0 | 0 | `indigo` implicit-H error on **239/7,451 (3.21%)** (200 arom N, 39 arom S); `pysmiles` rejects 9 |
-| GDB-17 50M (const.) | 10,000 | 1 (0.01%) | 1 (0.01%) | 0 | `indigo` arom-N error + `openchemlib` H-drop on `Cc1ccc2nc(ncc2=N)ncc[nH]c1O` |
-| tmQMg (dative -> single) | 10,000 | **9,882 (98.8%)** | **3,632 (36.3%)** | **6,715 (67.2%)** | `charge(/q): 4,680`, `formula: 1,754`, `hydrogens(/h): 280`, `proton(/p): 1`; accept `2.5%` (`pysmiles`) to `100%` (naive `->`/`<-` to `-` leaves neutral L-type donors overvalent without charge/H adjustment, causing RDKit to reject 62.1% and permissive parsers to diverge on `/q` and `/h`) |
+| CycPeptMPDB (full) | 7,451 | 9 (0.1%) | 0 | 0 | `pysmiles` rejects 9 (`indigo`: 0 errors via `checkBadValence()` + `grossFormula()`; see note below) |
+| GDB-17 50M (const.) | 10,000 | 1 (0.01%) | 1 (0.01%) | 0 | `indigo` rejects under default `dearomatize-verification=True` + `openchemlib` H-drop on `Cc1ccc2nc(ncc2=N)ncc[nH]c1O` |
+| tmQMg (dative -> single) | 10,000 | **9,876 (98.8%)** | **3,652 (36.5%)** | **6,770 (67.7%)** | `charge(/q): 4,663`, `formula: 1,827`, `hydrogens(/h): 279`, `proton(/p): 1`; accept `2.5%` (`pysmiles`) to `100%` (`indigo` `61.0%`; naive `->`/`<-` to `-` leaves neutral L-type donors overvalent without charge/H adjustment, causing RDKit to reject 62.1% and permissive parsers to diverge on `/q` and `/h`) |
 
 *\*Excludes OpenChemLib `9.26.0` formatting `[2H]`/`[3H]` as `D`/`T` instead of `H` (`66` in PubChem stride-100K, `131` in PubChem `k>=8` tail, `3` in COCONUT). Remaining real formula bugs: PubChem stride-100K has `12` `[HH]` (drops 1 H) and `2` `[Al]` (adds H) in OpenChemLib; PubChem tail has `9` `[HH]`, `8` `[2HH]`, and `4` `[Al]` in OpenChemLib plus `1` PySMILES bug adding H to heterofullerene `C59S` (`C59HS`). `0/10,000` corresponds to `< 0.04%` (95% Wilson upper bound); `0/7,451` corresponds to `< 0.052%` (exact `0.0515%`).*
 
-Chython `3.9` solo `/t` classifications (`/m`-normalized per molecule):
+Chython `3.9` `/t` divergences vs. drawn-parity InChI (`/m`-normalized per molecule):
+- **Mechanism:** Chython `3.9` intentionally performs 3D coupled-bridgehead realizability validation (`chython/interop/test/test_rdkit.py`, `healed_bridgeheads_only`; logged in `mol.log` as `stereo:bridgehead-unrealisable`). Across these `n = 10,000` samples, **`284/285`** COCONUT, **`53/53`** PubChem stride-100K, and **`192/193`** PubChem `k_eff >= 8` tail `/t` diffs involve coupled bridgeheads (`1` COCONUT is `smiles:stereo-no-unit` on pyramidal N; `1` PubChem tail is RDKit dropping `/t`). These rates measure a genuine cross-toolkit InChI `/t` dialect divergence (3D-realizability validation vs. drawn-parity pass-through), not a silent Chython bug. See [`CHANGELOG.md`](../CHANGELOG.md) for revision history.
 - **PubChem stride-100K (`68/2,139 = 3.18%`, 95% CI `[2.52%, 4.01%]`):** `44` dropped-only, `21` added-only, `2` dropped+inverted, `1` multi-component `;` mismatch.
 - **PubChem `k_eff >= 8` tail (`182/1,691 = 10.76%`, 95% CI `[9.37%, 12.33%]`):** `87` dropped-only, `79` added-only, `8` dropped+added, `7` added+inverted, `1` dropped+inverted.
 - **COCONUT (`296` solo out of `299/7,629 = 3.92%`, 95% CI `[3.51%, 4.38%]`):** `204` dropped-only, `89` added-only, `2` dropped+added, `1` dropped+inverted.
 
 Verified real-corpus witnesses:
-- **COCONUT stereochemistry drop in `chython==3.9`:** `C=C1C[C@@]23CC[C@H]1[C@@]2(C)CCC[C@@]3(C)CO`
-  - `rdkit`/`indigo`/`openbabel`: `.../t12-,13+,14-,15-/m1/s1` (absolute parities `12:+, 13:-, 14:+, 15:+`)
-  - `chython`: `.../t12?,13-,14+,15?/m0/s1` (absolute parities `12:?, 13:-, 14:+, 15:?` — drops two bridgehead centers `12` and `15` while keeping `13` and `14` unchanged; `/m1 -> /m0` reflects InChI canonical re-rooting, not inversion).
+- **COCONUT impossible trans-bridgehead cleared by `chython==3.9`:** `C=C1C[C@@]23CC[C@H]1[C@@]2(C)CCC[C@@]3(C)CO`
+  - `rdkit`/`indigo`/`openbabel`: `.../t12-,13+,14-,15-/m1/s1` (absolute parities `12:+, 13:-, 14:+, 15:+`; fails RDKit 3D ETKDG embedding with `EmbedMolecule == -1`, whereas flipping either bridgehead embeds cleanly at `E ≈ 85 kcal/mol` and agrees 100% with Chython)
+  - `chython`: `.../t12?,13-,14+,15?/m0/s1` (absolute parities `12:?, 13:-, 14:+, 15:?` — clears the two unrealizable bridgehead centers `12` and `15` while keeping `13` and `14` unchanged; `/m1 -> /m0` reflects InChI canonical re-rooting, not inversion).
 - **COCONUT chiral sulfoxide inversion in `rdkit==2026.9.3`:** `[O-][S@@+]1SC[C@@H](O)[C@H]1CO`
   - `chython`/`indigo`/`openbabel`: `.../t3-,4-,9-/m1/s1`; `rdkit`: `.../t3-,4-,9+/m1/s1`.
 - **COCONUT 3-way pyramidal aziridine `[N@@]` split:** `CC1=C2C[C@]3(C[N@@]4C[C@H]4CNC4CCCCC4)CC[C@@H](C)[C@@]2(CC1)C3(C)C`
@@ -420,6 +421,6 @@ Verified real-corpus witnesses:
 - **COCONUT `/b` drop in `indigo==1.49.0`:** `C/C=C/[S@H+]([O-])C[C@@H](NC(=O)CC[C@H](N)C(=O)O)C(=O)O` omits `/b5-2+`.
 - **PubChem OpenBabel `[P+](=O)O` InChI layer split:** `COC1=CC=C(C=C1)C(C2=CC=C(C=C2)[P+](=O)O)NC(=O)C3=CN=C(NC3=O)N4C=CC=N4` (all 4 Hill formulas match `C22H19N5O5P`, while OpenBabel emits `InChI=1S/C22H17N5O5P/.../q-1/p+2` vs `C22H18N5O5P/.../p+1`).
 - **PubChem `C59S` PySMILES bug:** `C12=C3C4=C5C6=C7C8=C9C(=C61)C1=C6C%10=C%11C(=C21)C1=C3C2=C4C3=C4C5=C7C5=C7C8=C8C9=C6C6=C%10C9=C%10C%11=C1C1=C2C2=C3C3=C%11C%12=C2C1=C%10C1=C9C2=C9C(=C7C(=C%11S9=C1%12)C5=C43)C8=C62` (`pysmiles` outputs `C59HS` vs `C59S`).
-- **GDB-17 dual-toolkit witness:** `Cc1ccc2nc(ncc2=N)ncc[nH]c1O` (`indigo` throws aromatic-N implicit-H error; `openchemlib` outputs `C11H10N5O` vs `C11H11N5O`).
-- **CycPeptMPDB implicit-H failure in `indigo==1.49.0`:** throws `cannot calculate implicit hydrogens on aromatic N/S, charge 0, degree 2, 0 radical electrons` on **`239/7,451 (3.21%)`** cyclic peptides (`200` aromatic N, `39` aromatic S).
+- **GDB-17 dual-toolkit witness:** `Cc1ccc2nc(ncc2=N)ncc[nH]c1O` (`indigo` rejects under default `dearomatize-verification=True`, and succeeds with `dearomatize-verification=False`; `openchemlib` outputs `C11H10N5O` vs `C11H11N5O`).
+- **CycPeptMPDB Indigo API behavior:** calling `mol.checkBadValence()` + `mol.grossFormula()` (and `indigo_inchi.getInchi(mol)`) succeeds on all **`7,451/7,451` (100.0%)** cyclic peptides. Calling `atom.countImplicitHydrogens()` on aromatized molecules before `mol.dearomatize()` throws on `239` entries (`200` aromatic N, `39` aromatic S); calling `dearomatize()` first leaves only `2/7,451` (`c1noc(=O)[nH]1` exocyclic carbonyls), which also pass with `dearomatize-verification=False`.
 - **tmQMg 3-way real-complex formula split:** `CP(C)(C)-[Ir+3]1234(-[Cl-])(-c5c-1c-2[cH-]-3c-45)-[CH-](F)C(F)(F)C(F)(F)F` (`chython`/`openbabel`: `C11H12ClF6IrP`, `indigo`: `C11H16ClF6IrP`, `openchemlib`: `C11H11ClF6IrP`).
