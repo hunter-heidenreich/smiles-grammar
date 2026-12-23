@@ -395,7 +395,7 @@ All `1,000` strings are **unique** across the 9 template families (~111 per fami
 
 | Corpus sample | `n` | Accept/reject disagree (tk only) | Real Formula div | Silent InChI div (4 InChI kits) | Dominant root cause |
 |---|---:|---:|---:|---:|---|
-| PubChem stride-100K | 10,000 | 547 (5.5%) | 14* (0.14%) | **69 (0.69%)** | `pysmiles` rejects 546; `chython` `/t` **68/2,139 chiral (3.18%)**; 1 OB `[P+](=O)O` InChI `/q-1/p+2` |
+| PubChem stride-100K | 10,000 | 547 (5.5%) | 14* (0.14%) | **69 (0.69%)** | `pysmiles` rejects 546; `chython` `/t` **68/2,139 chiral (3.18%)**; 1 OB `libinchi 1.04` `/q-1/p+2` |
 | PubChem `k_eff >= 8` tail | 10,000 | 927 (9.3%) | 22* (0.22%) | **191 (1.91%)** | `pysmiles` rejects 921; `chython` `/t` **182/1,691 chiral (10.76%)**; 9 `/b` (7 RDKit, 2 Indigo) |
 | COCONUT (2026-12) | 10,000 | 1,013 (10.1%) | 0* | **300 (3.00%)** | `pysmiles` rejects 1,013; `/t` **299/7,629 chiral (3.92%)** (296 Chython, 1 RDKit, 2 3-way); 1 Indigo `/b` |
 | CycPeptMPDB (full) | 7,451 | 9 (0.1%) | 0 | 0 | `pysmiles` rejects 9 (`indigo`: 0 errors via `checkBadValence()` + `grossFormula()`; see note below) |
@@ -419,7 +419,7 @@ Verified real-corpus witnesses:
 - **COCONUT 3-way pyramidal aziridine `[N@@]` split:** `CC1=C2C[C@]3(C[N@@]4C[C@H]4CNC4CCCCC4)CC[C@@H](C)[C@@]2(CC1)C3(C)C`
   - `indigo`/`openbabel`: `.../t19-,21-,24+,25-,27+/m1/s1`; `rdkit`: `.../27-/m1/s1`; `chython`: `.../27?/m1/s1`.
 - **COCONUT `/b` drop in `indigo==1.49.0`:** `C/C=C/[S@H+]([O-])C[C@@H](NC(=O)CC[C@H](N)C(=O)O)C(=O)O` omits `/b5-2+`.
-- **PubChem OpenBabel `[P+](=O)O` InChI layer split:** `COC1=CC=C(C=C1)C(C2=CC=C(C=C2)[P+](=O)O)NC(=O)C3=CN=C(NC3=O)N4C=CC=N4` (all 4 Hill formulas match `C22H19N5O5P`, while OpenBabel emits `InChI=1S/C22H17N5O5P/.../q-1/p+2` vs `C22H18N5O5P/.../p+1`).
+- **PubChem OpenBabel `[P+](=O)O` InChI layer split (`libinchi` version skew, not a SMILES parser bug):** `COC1=CC=C(C=C1)C(C2=CC=C(C=C2)[P+](=O)O)NC(=O)C3=CN=C(NC3=O)N4C=CC=N4` (all 4 Hill formulas match `C22H19N5O5P`, while OpenBabel emits `InChI=1S/C22H17N5O5P/.../q-1/p+2` vs `C22H18N5O5P/.../p+1`). Verified `2026-12-23`: `openbabel-wheel==3.1.1.23` bundles `libinchi 1.04` (September 2011), whereas `epam-indigo==1.49.0` bundles `1.06` and `rdkit==2026.9.3` bundles `1.07.3`. Exporting OpenBabel's parsed Molblock and hashing it with `libinchi 1.07.3` matches RDKit's `/p+1` InChI byte-for-byte (reflecting the InChI v1.06 `/q-1/p+2` to `/p+1` normalization documented in [Goodman et al., 2021](https://doi.org/10.1186/s13321-021-00517-z)).
 - **PubChem `C59S` PySMILES bug:** `C12=C3C4=C5C6=C7C8=C9C(=C61)C1=C6C%10=C%11C(=C21)C1=C3C2=C4C3=C4C5=C7C5=C7C8=C8C9=C6C6=C%10C9=C%10C%11=C1C1=C2C2=C3C3=C%11C%12=C2C1=C%10C1=C9C2=C9C(=C7C(=C%11S9=C1%12)C5=C43)C8=C62` (`pysmiles` outputs `C59HS` vs `C59S`).
 - **GDB-17 dual-toolkit witness:** `Cc1ccc2nc(ncc2=N)ncc[nH]c1O` (`indigo` rejects under default `dearomatize-verification=True`, and succeeds with `dearomatize-verification=False`; `openchemlib` outputs `C11H10N5O` vs `C11H11N5O`).
 - **CycPeptMPDB Indigo API behavior:** calling `mol.checkBadValence()` + `mol.grossFormula()` (and `indigo_inchi.getInchi(mol)`) succeeds on all **`7,451/7,451` (100.0%)** cyclic peptides. Calling `atom.countImplicitHydrogens()` on aromatized molecules before `mol.dearomatize()` throws on `239` entries (`200` aromatic N, `39` aromatic S); calling `dearomatize()` first leaves only `2/7,451` (`c1noc(=O)[nH]1` exocyclic carbonyls), which also pass with `dearomatize-verification=False`.

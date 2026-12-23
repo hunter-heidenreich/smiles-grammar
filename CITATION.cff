@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this repository or its recorded results, please cite it using the metadata below."
 type: software
 title: "smiles-grammar: Executable OpenSMILES Grammar, Low-Cutwidth Linearizer, Factorized Incremental Mask, and Empirical Probes"
-version: "0.1.1"
+version: "0.1.2"
 date-released: "2026-12-23"
 authors:
   - family-names: Heidenreich

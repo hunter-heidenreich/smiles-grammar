@@ -2,6 +2,11 @@
 
 Notable changes to `smiles-grammar` and its recorded probe results. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.2] - 2026-12-23
+
+### Changed
+- Clarified in `docs/results.md` that the single PubChem stride-100K OpenBabel `[P+](=O)O` InChI `/q-1/p+2` vs. `/p+1` layer split is bundled `libinchi` version skew rather than an OpenBabel SMILES parser bug: `openbabel-wheel==3.1.1.23` bundles InChI `1.04` (September 2011), whereas `epam-indigo==1.49.0` bundles `1.06` and `rdkit==2026.9.3` bundles `1.07.3`. Hashing OpenBabel's exported Molblock with `libinchi 1.07.3` matches RDKit's `/p+1` InChI identically.
+
 ## [0.1.1] - 2026-12-23
 
 ### Fixed
